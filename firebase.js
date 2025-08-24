@@ -1,23 +1,23 @@
-// firebaseConfig.js
+// firebase.js
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
+// Your Firebase config (replace with real values from console)
 const firebaseConfig = {
   apiKey: "AIzaSyByRpKKDXlrZx1gjJxW0JP5kUdiPHPr4aQ",
   authDomain: "suraksha-77990.firebaseapp.com",
-  projectId: "913765003747",
-  storageBucket: "suraksha-77990.appspot.com",
-  messagingSenderId: "SENDER_ID",
-  appId: "APP_ID"
+  projectId: "suraksha-77990", // ✅ corrected
+  storageBucket: "suraksha-77990.firebasestorage.app",
+  messagingSenderId: "913765003747", // ✅ replace from console
+  appId: "1:913765003747:web:c5f3823fe8405b723f70d6" // ✅ replace from console
 };
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Get Auth instance
+// Firebase services
 const auth = getAuth(app);
+const db = getFirestore(app);
 
-// Export Auth & Firestore (if needed later)
-export { auth };
+export { auth, db };

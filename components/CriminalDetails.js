@@ -19,10 +19,10 @@ const CriminalDetailsScreen = ({ navigation }) => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const criminalRes = await axios.get(`http://172.20.10.8:5000/api/criminals/${criminalId}`)
+        const criminalRes = await axios.get(`http://192.168.1.105:5000/api/criminals/${criminalId}`)
         setCriminal(criminalRes.data)
 
-        const firRes = await axios.get(`http://172.20.10.8:5000/api/criminals/${criminalId}/firs`)
+        const firRes = await axios.get(`http://192.168.1.105:5000/api/criminals/${criminalId}/firs`)
         setFirs(firRes.data)
       } catch (err) {
         console.error("Error fetching criminal details:", err)
@@ -115,13 +115,13 @@ const CriminalDetailsScreen = ({ navigation }) => {
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="#0f172a" />
-
+      <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+            <Ionicons name="arrow-back" size={22} color="white" />
+          </TouchableOpacity>
       {/* Dark Header */}
       <LinearGradient colors={["#0f172a", "#1e293b", "#334155"]} style={styles.header}>
         <View style={styles.headerContent}>
-          <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack(CriminalListScreen)}>
-            <Ionicons name="arrow-back" size={22} color="white" />
-          </TouchableOpacity>
+          
           <View style={styles.headerTextContainer}>
             <Text style={styles.headerTitle}>Criminal Profile</Text>
             <Text style={styles.headerSubtitle}>ID: {criminalId}</Text>

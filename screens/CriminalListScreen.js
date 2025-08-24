@@ -26,7 +26,7 @@ const CriminalListScreen = ({ navigation }) => {
     try {
       setError(null)
       if (!refreshing) setLoading(true)
-      const res = await axios.get("http://172.20.10.8:5000/api/criminals")
+      const res = await axios.get("http://192.168.1.105:5000/api/criminals")
       setCriminals(res.data)
     } catch (err) {
       setError("Failed to load criminal records.")
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#0f172a",
   },
   header: {
-    paddingTop: StatusBar.currentHeight || 44,
+    paddingTop: StatusBar.currentHeight || 74,
     paddingBottom: 32,
     paddingHorizontal: 20,
     position: "relative",

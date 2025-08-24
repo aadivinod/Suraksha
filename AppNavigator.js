@@ -11,6 +11,7 @@ import AdminScreen from './screens/AdminScreen';
 import CriminalScreen from './screens/CriminalDetailsScreen';
 import CriminalListScreen from './screens/CriminalListScreen';
 import AnalyticsScreen from './screens/AnalyticsScreen';
+import ChatScreen from './screens/ChatScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -31,13 +32,14 @@ const AppNavigator = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName="Login">
-        <Stack.Screen name="Login" component={LoginScreen} />
-        <Stack.Screen name="FIRRegistration" component={FIRScreen} />
-        <Stack.Screen name="HomePage" component={Home}/>
-        <Stack.Screen name="AdminScreen" component={AdminScreen}/>
-        <Stack.Screen name="CriminalListScreen" component={CriminalListScreen} />
-        <Stack.Screen name="CriminalDetailsScreen" component={CriminalScreen} />
-        <Stack.Screen name="DataAnalytics" component={AnalyticsScreen}/>
+        <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="FIRRegistration" component={FIRScreen} options={{ headerShown: false }}/>
+        <Stack.Screen name="HomePage" component={Home} options={{ headerShown: false }}/>
+        <Stack.Screen name="AdminScreen" component={AdminScreen} options={{ headerShown: false }}/>
+        <Stack.Screen name="CriminalListScreen" component={CriminalListScreen} options={{ headerShown: false }}/>
+        <Stack.Screen name="CriminalDetailsScreen" component={CriminalScreen} options={{ headerShown: false }}/>
+        <Stack.Screen name="DataAnalytics" component={AnalyticsScreen}  options={{ headerShown: false }}/>
+        <Stack.Screen name="ChatScreen" component={ChatScreen} options={{ headerShown: false }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -1,9 +1,10 @@
-import { StyleSheet, SafeAreaView } from "react-native"
+import { StyleSheet, SafeAreaView, TouchableOpacity } from "react-native"
 import FIRForm from "../components/FIRForm"
 
 const FIRScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
+    
       <FIRForm />
     </SafeAreaView>
   )

@@ -16,7 +16,8 @@ import {
 import { LinearGradient } from "expo-linear-gradient"
 import { Ionicons } from "@expo/vector-icons"
 import axios from "axios"
-import { TouchableWithoutFeedback } from "react-native-web"
+import { useNavigation } from "@react-navigation/native";
+
 
 const firCategories = {
   Violence: [
@@ -96,7 +97,7 @@ const FIRForm = () => {
     incident_description: "",
     category: "Violence",
   })
-
+  const navigation = useNavigation();
   const [additionalData, setAdditionalData] = useState({})
   const [focusedField, setFocusedField] = useState(null)
 
@@ -149,7 +150,7 @@ const FIRForm = () => {
         incident_description: firData.incident_description,
         additional_data: additionalData,
       }
-      const API_BASE = "http://172.20.10.8:5000"
+      const API_BASE= "http://192.168.1.105:5000"
       const res = await axios.post(`${API_BASE}/api/fir`, payload)
       Alert.alert("Success", res.data.message)
 
@@ -171,16 +172,23 @@ const FIRForm = () => {
   const dynamicFields = firCategories[firData.category] || []
 
   return (
+    
     <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       keyboardVerticalOffset={Platform.OS === "ios" ? 64 : 0}
     >
       <StatusBar barStyle="light-content" backgroundColor="#0f172a" />
-
+      
       {/* Dark Header with Gradient */}
       <LinearGradient colors={["#0f172a", "#1e293b", "#334155"]} style={styles.header}>
         <View style={styles.headerContent}>
+          <TouchableOpacity
+      style={styles.backButton}
+      onPress={() => navigation.goBack()}
+    >
+      <Ionicons name="arrow-back" size={22} color="white" />
+    </TouchableOpacity>
           <LinearGradient colors={["#6366f1", "#4f46e5"]} style={styles.headerIcon}>
             <Ionicons name="shield-checkmark" size={28} color="white" />
           </LinearGradient>
@@ -384,7 +392,8 @@ const styles = StyleSheet.create({
   },
   headerContent: {
     alignItems: "center",
-    zIndex: 1,
+    marginTop: -20,
+    position: "relative",
   },
   headerIcon: {
     width: 56,
@@ -552,6 +561,18 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginRight: 12,
+  },
+  backButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: "rgba(148, 163, 184, 0.1)",
+    borderWidth: 1,
+    borderColor: "rgba(148, 163, 184, 0.2)",
+    alignItems: "center",
+    justifyContent: "center",
+    marginEnd:300,
+    marginTop:-10
   },
   readOnlyText: {
     fontSize: 16,

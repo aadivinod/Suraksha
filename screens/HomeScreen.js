@@ -40,6 +40,14 @@ const Home = ({ navigation }) => {
       onPress: () => navigation.navigate('DataAnalytics')
     },
     {
+      title: "Group Chat",
+      subtitle: "Communicate with team",
+      icon: "chatbubbles",
+      gradient: ['#10b981', '#059669'],
+      accentColor: '#10b981',
+      onPress: () => navigation.navigate('ChatScreen', { groupId: 'default-group' })
+    },
+    {
       title: "Logout",
       subtitle: "Sign out safely",
       icon: "log-out",
@@ -125,10 +133,7 @@ const Home = ({ navigation }) => {
             <Text style={styles.welcomeText}>Welcome back</Text>
             <Text style={styles.appName}>Suraksha Dashboard</Text>
           </View>
-          <TouchableOpacity style={styles.notificationButton}>
-            <Ionicons name="notifications-outline" size={22} color="#94a3b8" />
-            <View style={styles.notificationDot} />
-          </TouchableOpacity>
+        
         </View>
         
         <Text style={styles.headerSubtitle}>
@@ -218,11 +223,12 @@ const styles = StyleSheet.create({
     backgroundColor: '#0f172a',
   },
   header: {
-    paddingTop: StatusBar.currentHeight || 44,
+    paddingTop: StatusBar.currentHeight || 84,
     paddingHorizontal: 20,
     paddingBottom: 32,
     position: 'relative',
     overflow: 'hidden',
+  
   },
   floatingElement: {
     position: 'absolute',

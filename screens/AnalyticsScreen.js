@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#0f172a",
   },
   header: {
-    paddingTop: StatusBar.currentHeight || 44,
+    paddingTop: StatusBar.currentHeight || 74,
     paddingBottom: 32,
     paddingHorizontal: 20,
     position: "relative",

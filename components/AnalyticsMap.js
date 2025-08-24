@@ -26,7 +26,7 @@ const AnalyticsChart = ({ onRefresh }) => {
   const [loading, setLoading] = useState(true)
   const screenWidth = Dimensions.get("window").width
 
-  const API_BASE = "http://172.20.10.8:5000/api"
+  const API_BASE = "http://192.168.1.105:5000/api"
 
   useEffect(() => {
     fetchAllData()
@@ -252,7 +252,7 @@ const AnalyticsChart = ({ onRefresh }) => {
           <BarChart
             data={{ labels, datasets: [{ data: values }] }}
             width={chartWidth}
-            height={240} // Increased height for better label visibility
+            height={290} // Increased height for better label visibility
             chartConfig={chartConfig}
             style={styles.chart}
             showValuesOnTopOfBars={true}
@@ -631,8 +631,8 @@ const styles = StyleSheet.create({
   },
   chartContent: {
     alignItems: "center",
-    paddingBottom: 16,
-    paddingTop: 8,
+    padding:10,
+    justifyContent: "center",
   },
   chart: {
     borderRadius: 12,
@@ -643,7 +643,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "rgba(30, 41, 59, 0.6)",
     borderRadius: 12,
-    marginHorizontal: 16,
+    marginHorizontal: 10,
     borderWidth: 2,
     borderColor: "rgba(148, 163, 184, 0.2)",
     borderStyle: "dashed",

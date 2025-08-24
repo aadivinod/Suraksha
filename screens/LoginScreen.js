@@ -16,11 +16,11 @@ import Login from "../components/Login"
 const LoginScreen = ({ navigation }) => {
   const handleLoginSuccess = (role) => {
     if (role === "admin") {
-      navigation.navigate("AdminScreen")
+      navigation.navigate('AdminScreen')
     } else if (role === "officer") {
-      navigation.replace("HomePage")
+      navigation.replace('HomePage')
     } else if (role === "inspector") {
-      navigation.replace("HomePage")
+      navigation.replace('HomePage')
     } else {
       Alert.alert("Error", "Unauthorized user role.")
     }
@@ -33,7 +33,7 @@ const LoginScreen = ({ navigation }) => {
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
-        keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 0}
       >
         <ScrollView
           contentContainerStyle={styles.scrollContainer}

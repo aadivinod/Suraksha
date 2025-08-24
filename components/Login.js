@@ -34,7 +34,7 @@ const Login = ({ onLoginSuccess }) => {
       const userCredential = await signInWithEmailAndPassword(auth, email.trim(), password);
       const uid = userCredential.user.uid;
 
-      const response = await fetch('http://172.20.10.8:5000/api/auth/getRole', {
+      const response = await fetch('http://192.168.1.105:5000/api/auth/getRole', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ uid }),
@@ -59,6 +59,7 @@ const Login = ({ onLoginSuccess }) => {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 84 : 0}
       style={{ flex: 1 }}
     >
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -154,11 +155,11 @@ const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
     justifyContent: 'center',
-    paddingHorizontal: 24,
+    paddingHorizontal: 5,
   },
   welcomeSection: {
     alignItems: 'center',
-    marginBottom: 28,
+    marginBottom: 20,
   },
   logoContainer: {
     width: 56,
@@ -167,7 +168,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.9)',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 16,
+    margin: 1,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.08,
@@ -185,7 +186,7 @@ const styles = StyleSheet.create({
   },
   welcomeSubtitle: {
     fontSize: 14,
-    color: '#64748b',
+    color: '#cfd1d4ff',
     textAlign: 'center',
     fontWeight: '500',
   },
@@ -225,7 +226,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    paddingVertical: 12,
+    paddingVertical: 10,
     fontSize: 15,
     color: '#1e293b',
     fontWeight: '500',
