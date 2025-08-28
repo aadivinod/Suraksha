@@ -32,6 +32,6 @@ yarn-error.*
 
 # local env files
 .env*.local
-
+suraksha-77990-firebase-adminsdk-fbsvc-f459cce190.json:1
 # typescript
 *.tsbuildinfo
