@@ -17,7 +17,7 @@ const LoginScreen = ({ navigation }) => {
   const handleLoginSuccess = (role) => {
     if (role === "admin") {
       navigation.navigate('AdminScreen')
-    } else if (role === "officer") {
+    } else if (role === "inspector") {
       navigation.replace('HomePage')
     } else if (role === "inspector") {
       navigation.replace('HomePage')

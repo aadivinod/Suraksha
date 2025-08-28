@@ -1,22 +1,24 @@
 const express = require('express');
 const cors = require('cors');
+const helmet = require('helmet');
+
+const authRoutes = require('./routes/auth');
+const analyticRoutes = require('./routes/analyticRoutes');
+const criminalRoutes = require('./routes/criminalRoutes');
+const firRoutes = require('./routes/firRoutes');
+const adminRoutes = require('./routes/admin');
 const app = express();
 
+app.use(helmet());
 app.use(cors());
 app.use(express.json());
 
-const firRoutes = require('./routes/firRoutes');
-const authRoutes = require('./routes/auth');
-const criminalRoutes = require('./routes/criminalRoutes');
-const analyticsRoutes = require('./routes/analyticRoutes');
-
-
-
-
-app.use('/api/fir', firRoutes);
+// Mount routers
 app.use('/api/auth', authRoutes);
+app.use('/api/analytics', analyticRoutes);
 app.use('/api/criminals', criminalRoutes);
-app.use('/api', analyticsRoutes);
+app.use('/api/fir', firRoutes);
+app.use('/api/admin', adminRoutes);
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

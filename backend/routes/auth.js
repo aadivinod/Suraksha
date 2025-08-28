@@ -1,24 +1,24 @@
 const express = require('express');
 const router = express.Router();
-const db = require('../config/db'); // adjust path if different
+const db = require('../config/db');
+const verifyFirebaseIdToken = require('../middleware/verifyFirebase');
 
-// Route to get role of a user
-router.post('/getRole', (req, res) => {
-  const { uid } = req.body;
-  if (!uid) {
-    return res.status(400).json({ error: 'UID is required' });
-  }
+// GET /api/auth/me → returns current user role
+router.get('/me', verifyFirebaseIdToken, (req, res) => {
+  const uid = req.firebase.uid;
+  const sql = 'SELECT role, name, email FROM users WHERE firebase_uid = ? LIMIT 1';
 
-  const query = 'SELECT role FROM users WHERE firebase_uid = ?';
-  db.query(query, [uid], (err, result) => {
+  db.query(sql, [uid], (err, rows) => {
     if (err) {
-      console.error('Error fetching role:', err);
+      console.error(err);
       return res.status(500).json({ error: 'Database error' });
     }
-    if (result.length === 0) {
-      return res.status(404).json({ error: 'User not found' });
+    if (!rows.length) {
+      return res.status(404).json({ error: 'User not provisioned' });
     }
-    res.status(200).json({ role: result[0].role });
+
+    const { role, name, email } = rows[0];
+    res.json({ uid, role, name, email });
   });
 });
 

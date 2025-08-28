@@ -1,21 +1,15 @@
 import React, { useState } from 'react';
-import { 
-  View, 
-  TextInput, 
-  TouchableOpacity, 
-  Text, 
-  StyleSheet, 
-  Alert,
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  Keyboard,
-  TouchableWithoutFeedback
+import {
+  View, TextInput, TouchableOpacity, Text, StyleSheet, Alert,
+  ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView,
+  Keyboard, TouchableWithoutFeedback
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../firebase';
+
+// ✅ Single source for your API base (change only here)
+const API_BASE = __DEV__ ? 'http://192.168.1.107:5000' : 'https://api.yourdomain.com';
 
 const Login = ({ onLoginSuccess }) => {
   const [email, setEmail] = useState('');
@@ -25,32 +19,40 @@ const Login = ({ onLoginSuccess }) => {
 
   const handleLogin = async () => {
     if (!email || !password) {
-      Alert.alert("Error", "Please enter both email and password");
+      Alert.alert('Error', 'Please enter both email and password');
       return;
     }
     setLoading(true);
 
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email.trim(), password);
-      const uid = userCredential.user.uid;
+      // 1) Firebase sign-in
+      const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
 
-      const response = await fetch('http://192.168.1.105:5000/api/auth/getRole', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ uid }),
+      // 2) Fresh ID token from Firebase
+      const idToken = await cred.user.getIdToken(true);
+      console.log('ID token len:', idToken?.length);
+
+      // 3) Secure role fetch from backend (NO uid in body)
+      const res = await fetch(`${API_BASE}/api/auth/me`, {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${idToken}` },
       });
 
-      if (!response.ok) throw new Error('Failed to fetch user role');
-      const data = await response.json();
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || 'Failed to fetch user role');
+      }
 
-      if (data.role) {
-        if (onLoginSuccess) onLoginSuccess(data.role);
+      const data = await res.json(); // { uid, role: 'admin'|'inspector'|'constable', ... }
+
+      if (data?.role) {
+        onLoginSuccess?.(data.role);
       } else {
-        Alert.alert("Error", "User role not found");
+        Alert.alert('Error', 'User role not found');
       }
     } catch (error) {
-      Alert.alert("Login Failed", error.message);
-      console.log("Login Error:", error);
+      Alert.alert('Login Failed', error.message);
+      console.log('Login Error:', error);
     } finally {
       setLoading(false);
     }
@@ -59,14 +61,11 @@ const Login = ({ onLoginSuccess }) => {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={Platform.OS === "ios" ? 84 : 0}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 84 : 0}
       style={{ flex: 1 }}
     >
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <ScrollView 
-          contentContainerStyle={styles.container} 
-          keyboardShouldPersistTaps="handled"
-        >
+        <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
           <View style={styles.welcomeSection}>
             <View style={styles.logoContainer}>
               <Ionicons name="shield-checkmark" size={28} color="#475569" />
@@ -77,7 +76,7 @@ const Login = ({ onLoginSuccess }) => {
 
           <View style={styles.formCard}>
             <View style={styles.formContent}>
-              {/* Email Input */}
+              {/* Email */}
               <View style={styles.inputContainer}>
                 <Ionicons name="mail" size={18} color="#94a3b8" style={styles.inputIcon} />
                 <TextInput
@@ -94,7 +93,7 @@ const Login = ({ onLoginSuccess }) => {
                 />
               </View>
 
-              {/* Password Input */}
+              {/* Password */}
               <View style={styles.inputContainer}>
                 <Ionicons name="lock-closed" size={18} color="#94a3b8" style={styles.inputIcon} />
                 <TextInput
@@ -108,15 +107,8 @@ const Login = ({ onLoginSuccess }) => {
                   autoComplete="password"
                   selectionColor="#475569"
                 />
-                <TouchableOpacity
-                  style={styles.passwordToggle}
-                  onPress={() => setShowPassword(!showPassword)}
-                >
-                  <Ionicons 
-                    name={showPassword ? 'eye-off' : 'eye'} 
-                    size={18} 
-                    color="#94a3b8" 
-                  />
+                <TouchableOpacity style={styles.passwordToggle} onPress={() => setShowPassword(!showPassword)}>
+                  <Ionicons name={showPassword ? 'eye-off' : 'eye'} size={18} color="#94a3b8" />
                 </TouchableOpacity>
               </View>
 
