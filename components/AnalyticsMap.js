@@ -26,7 +26,7 @@ const AnalyticsChart = ({ onRefresh }) => {
   const [loading, setLoading] = useState(true)
   const screenWidth = Dimensions.get("window").width
 
-  const API_BASE = "http://192.168.1.105:5000/api"
+  const API_BASE = "http://192.168.1.100:5000/api/analytics"
 
   useEffect(() => {
     fetchAllData()

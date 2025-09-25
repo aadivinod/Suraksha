@@ -9,7 +9,7 @@ import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../firebase';
 
 // ✅ Single source for your API base (change only here)
-const API_BASE = __DEV__ ? 'http://192.168.1.107:5000' : 'https://api.yourdomain.com';
+const API_BASE = __DEV__ ? 'http://192.168.1.100:5000' : 'https://api.yourdomain.com';
 
 const Login = ({ onLoginSuccess }) => {
   const [email, setEmail] = useState('');

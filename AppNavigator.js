@@ -7,8 +7,8 @@ import { auth } from './firebase';
 import LoginScreen from './screens/LoginScreen';
 import FIRScreen from './screens/FIRScreen';
 import Home from './screens/HomeScreen';
-import AdminScreen from './screens/AdminScreen';
-import CriminalScreen from './screens/CriminalDetailsScreen';
+import AdminScreen from './screens/AdminScreen';  
+import CriminalDetailsScreen from './screens/CriminalDetailsScreen'; 
 import CriminalListScreen from './screens/CriminalListScreen';
 import AnalyticsScreen from './screens/AnalyticsScreen';
 import ChatScreen from './screens/ChatScreen';
@@ -37,7 +37,7 @@ const AppNavigator = () => {
         <Stack.Screen name="HomePage" component={Home} options={{ headerShown: false }}/>
         <Stack.Screen name="AdminScreen" component={AdminScreen} options={{ headerShown: false }}/>
         <Stack.Screen name="CriminalListScreen" component={CriminalListScreen} options={{ headerShown: false }}/>
-        <Stack.Screen name="CriminalDetailsScreen" component={CriminalScreen} options={{ headerShown: false }}/>
+        <Stack.Screen name="CriminalDetailsScreen" component={CriminalDetailsScreen} options={{ headerShown: false }}/>
         <Stack.Screen name="DataAnalytics" component={AnalyticsScreen}  options={{ headerShown: false }}/>
         <Stack.Screen name="ChatScreen" component={ChatScreen} options={{ headerShown: false }} />
       </Stack.Navigator>

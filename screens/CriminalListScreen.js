@@ -26,7 +26,7 @@ const CriminalListScreen = ({ navigation }) => {
     try {
       setError(null)
       if (!refreshing) setLoading(true)
-      const res = await axios.get("http://192.168.1.105:5000/api/criminals")
+      const res = await axios.get("http://192.168.1.100:5000/api/criminals")
       setCriminals(res.data)
     } catch (err) {
       setError("Failed to load criminal records.")

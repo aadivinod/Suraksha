@@ -8,6 +8,14 @@ const criminalRoutes = require('./routes/criminalRoutes');
 const firRoutes = require('./routes/firRoutes');
 const adminRoutes = require('./routes/admin');
 const app = express();
+app.get('/health', (req, res) => res.json({ ok: true }));
+app.get('/debug/firebase', (req, res) => {
+  try {
+    return res.json({ projectId: (admin.app().options && admin.app().options.projectId) || null });
+  } catch (e) {
+    return res.status(500).json({ error: e.message });
+  }
+});
 
 app.use(helmet());
 app.use(cors());

@@ -16,8 +16,7 @@ import {
 import { LinearGradient } from "expo-linear-gradient"
 import { Ionicons } from "@expo/vector-icons"
 import axios from "axios"
-import { useNavigation } from "@react-navigation/native";
-
+import { useNavigation } from "@react-navigation/native"
 
 const firCategories = {
   Violence: [
@@ -38,14 +37,12 @@ const firCategories = {
     { key: "ip_address", label: "IP Address", icon: "laptop-outline" },
     { key: "loss_amount", label: "Financial Loss (if any)", icon: "cash-outline" },
   ],
-
   Theft: [
     { key: "stolen_item", label: "Stolen Item", icon: "cube-outline" },
     { key: "location", label: "Location of Theft", icon: "location-outline" },
     { key: "time_of_theft", label: "Time of Theft", icon: "time-outline" },
     { key: "suspect_description", label: "Suspect Description", icon: "person-outline" },
   ],
-
   Fraud: [
     { key: "fraud_type", label: "Fraud Type (Loan, Identity, etc.)", icon: "alert-circle-outline" },
     { key: "amount_involved", label: "Amount Involved", icon: "cash-outline" },
@@ -54,41 +51,40 @@ const firCategories = {
   ],
 }
 
-const InputField = ({
-  placeholder,
-  value,
-  onChangeText,
-  keyboardType = "default",
-  multiline = false,
-  icon,
-  fieldKey,
-  focusedField,
-  setFocusedField,
-}) => (
-  <View style={styles.inputContainer}>
-    <View style={[styles.inputWrapper, focusedField === fieldKey && styles.inputWrapperFocused]}>
-      <LinearGradient
-        colors={focusedField === fieldKey ? ["#6366f1", "#4f46e5"] : ["transparent", "transparent"]}
-        style={styles.inputIconContainer}
-      >
-        <Ionicons name={icon} size={18} color={focusedField === fieldKey ? "white" : "#94a3b8"} />
-      </LinearGradient>
-      <TextInput
-        placeholder={placeholder}
-        value={value}
-        onChangeText={onChangeText}
-        style={[styles.input, multiline && styles.multilineInput]}
-        keyboardType={keyboardType}
-        multiline={multiline}
-        onFocus={() => setFocusedField(fieldKey)}
-        onBlur={() => setFocusedField(null)}
-        placeholderTextColor="#64748b"
-      />
+const InputField = ({ placeholder, value, onChangeText, keyboardType = "default", multiline = false, icon }) => {
+  return (
+    <View style={styles.inputContainer}>
+      <View style={styles.inputWrapper}>
+        {/* Icon container */}
+        <View style={styles.inputIconContainer} pointerEvents="none">
+          <LinearGradient colors={["#6366f1", "#4f46e5"]} style={styles.iconGradient} pointerEvents="none">
+            <Ionicons name={icon} size={18} color="white" />
+          </LinearGradient>
+        </View>
+
+        {/* TextInput with full touch area */}
+        <TextInput
+          placeholder={placeholder}
+          value={value}
+          onChangeText={onChangeText}
+          style={[styles.input, multiline && styles.multilineInput]}
+          keyboardType={keyboardType}
+          multiline={multiline}
+          placeholderTextColor="#64748b"
+          autoCorrect={false}
+          autoCapitalize={keyboardType === "email-address" ? "none" : "sentences"}
+          textContentType="none"
+          importantForAutofill="no"
+          clearButtonMode="while-editing"
+          selectionColor="#6366f1"
+        />
+      </View>
     </View>
-  </View>
-)
+  )
+}
 
 const FIRForm = () => {
+  const navigation = useNavigation()
   const [firData, setFirData] = useState({
     complainant_name: "",
     complainant_contact: "",
@@ -97,27 +93,22 @@ const FIRForm = () => {
     incident_description: "",
     category: "Violence",
   })
-  const navigation = useNavigation();
   const [additionalData, setAdditionalData] = useState({})
-  const [focusedField, setFocusedField] = useState(null)
 
   const handleChange = (key, value) => {
-    setFirData({ ...firData, [key]: value })
+    setFirData((prev) => ({ ...prev, [key]: value }))
   }
 
-  // Fixed: Separate function for handling additional data changes
   const handleAdditionalDataChange = (key, value) => {
-    setAdditionalData({ ...additionalData, [key]: value })
+    setAdditionalData((prev) => ({ ...prev, [key]: value }))
   }
 
   const categories = ["Violence", "MissingPerson", "Cybercrime", "Theft", "Fraud"]
 
-  // Fixed: Separate function for category cycling
   const handleCategoryChange = () => {
     const currentIndex = categories.indexOf(firData.category)
     const nextIndex = (currentIndex + 1) % categories.length
     handleChange("category", categories[nextIndex])
-    // Clear additional data when category changes
     setAdditionalData({})
   }
 
@@ -150,7 +141,8 @@ const FIRForm = () => {
         incident_description: firData.incident_description,
         additional_data: additionalData,
       }
-      const API_BASE= "http://192.168.1.105:5000"
+
+      const API_BASE = "http://192.168.1.101:5000"
       const res = await axios.post(`${API_BASE}/api/fir`, payload)
       Alert.alert("Success", res.data.message)
 
@@ -172,23 +164,20 @@ const FIRForm = () => {
   const dynamicFields = firCategories[firData.category] || []
 
   return (
-    
     <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
-      keyboardVerticalOffset={Platform.OS === "ios" ? 64 : 0}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 0}
     >
       <StatusBar barStyle="light-content" backgroundColor="#0f172a" />
-      
-      {/* Dark Header with Gradient */}
+
+      {/* Header */}
       <LinearGradient colors={["#0f172a", "#1e293b", "#334155"]} style={styles.header}>
+        <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+          <Ionicons name="arrow-back" size={22} color="white" />
+        </TouchableOpacity>
+
         <View style={styles.headerContent}>
-          <TouchableOpacity
-      style={styles.backButton}
-      onPress={() => navigation.goBack()}
-    >
-      <Ionicons name="arrow-back" size={22} color="white" />
-    </TouchableOpacity>
           <LinearGradient colors={["#6366f1", "#4f46e5"]} style={styles.headerIcon}>
             <Ionicons name="shield-checkmark" size={28} color="white" />
           </LinearGradient>
@@ -197,17 +186,18 @@ const FIRForm = () => {
         </View>
 
         {/* Floating Elements */}
-        <View style={[styles.floatingElement, styles.element1]} />
-        <View style={[styles.floatingElement, styles.element2]} />
-        <View style={[styles.floatingElement, styles.element3]} />
+        <View style={[styles.floatingElement, styles.element1]} pointerEvents="none" />
+        <View style={[styles.floatingElement, styles.element2]} pointerEvents="none" />
+        <View style={[styles.floatingElement, styles.element3]} pointerEvents="none" />
       </LinearGradient>
-      
+
       <ScrollView
-       style={styles.formContainer}
+        style={styles.formContainer}
         contentContainerStyle={styles.formContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
-        nestedScrollEnabled={true}
+        keyboardDismissMode="on-drag"
+        scrollEventThrottle={16}
       >
         {/* Complainant Information */}
         <View style={styles.card}>
@@ -223,29 +213,22 @@ const FIRForm = () => {
             value={firData.complainant_name}
             onChangeText={(text) => handleChange("complainant_name", text)}
             icon="person-outline"
-            fieldKey="complainant_name"
-            focusedField={focusedField}
-            setFocusedField={setFocusedField}
           />
+
           <InputField
             placeholder="Contact Number *"
             value={firData.complainant_contact}
             onChangeText={(text) => handleChange("complainant_contact", text)}
             keyboardType="phone-pad"
             icon="call-outline"
-            fieldKey="complainant_contact"
-            focusedField={focusedField}
-            setFocusedField={setFocusedField}
           />
+
           <InputField
             placeholder="Email ID"
             value={firData.email_id}
             onChangeText={(text) => handleChange("email_id", text)}
             keyboardType="email-address"
             icon="mail-outline"
-            fieldKey="email_id"
-            focusedField={focusedField}
-            setFocusedField={setFocusedField}
           />
         </View>
 
@@ -263,27 +246,19 @@ const FIRForm = () => {
             value={firData.incident_place}
             onChangeText={(text) => handleChange("incident_place", text)}
             icon="location-outline"
-            fieldKey="incident_place"
-            focusedField={focusedField}
-            setFocusedField={setFocusedField}
           />
+
           <InputField
             placeholder="Incident Description *"
             value={firData.incident_description}
             onChangeText={(text) => handleChange("incident_description", text)}
             multiline={true}
             icon="document-outline"
-            fieldKey="incident_description"
-            focusedField={focusedField}
-            setFocusedField={setFocusedField}
           />
 
           <View style={styles.categoryContainer}>
             <Text style={styles.categoryLabel}>Crime Category</Text>
-            <TouchableOpacity
-              style={styles.categorySelector}
-              onPress={handleCategoryChange}
-            >
+            <TouchableOpacity style={styles.categorySelector} onPress={handleCategoryChange} activeOpacity={0.7}>
               <LinearGradient colors={["#8b5cf6", "#7c3aed"]} style={styles.categoryIcon}>
                 <Ionicons name="list" size={16} color="white" />
               </LinearGradient>
@@ -295,13 +270,10 @@ const FIRForm = () => {
           {dynamicFields.map((field) => (
             <InputField
               key={field.key}
-              placeholder={`${field.label}`}
+              placeholder={field.label}
               value={additionalData[field.key] || ""}
               onChangeText={(text) => handleAdditionalDataChange(field.key, text)}
               icon={field.icon}
-              fieldKey={field.key}
-              focusedField={focusedField}
-              setFocusedField={setFocusedField}
             />
           ))}
         </View>
@@ -319,18 +291,19 @@ const FIRForm = () => {
             <LinearGradient colors={["#64748b", "#475569"]} style={styles.readOnlyIcon}>
               <Ionicons name="business-outline" size={16} color="white" />
             </LinearGradient>
-            <Text style={styles.readOnlyText}>Mumbai Central Station</Text>
+            <Text style={styles.readOnlyText}>Chembur Police Station</Text>
           </View>
+
           <View style={styles.readOnlyField}>
             <LinearGradient colors={["#64748b", "#475569"]} style={styles.readOnlyIcon}>
               <Ionicons name="person-circle-outline" size={16} color="white" />
             </LinearGradient>
-            <Text style={styles.readOnlyText}>Inspector Patil</Text>
+            <Text style={styles.readOnlyText}>Inspector Aadi</Text>
           </View>
         </View>
 
         {/* Submit Button */}
-        <TouchableOpacity style={styles.submitButton} onPress={handleSubmit}>
+        <TouchableOpacity style={styles.submitButton} onPress={handleSubmit} activeOpacity={0.8}>
           <LinearGradient colors={["#10b981", "#059669"]} style={styles.submitButtonGradient}>
             <Ionicons name="checkmark-circle-outline" size={24} color="white" />
             <Text style={styles.submitButtonText}>Submit FIR</Text>
@@ -347,7 +320,6 @@ const FIRForm = () => {
           </View>
         </View>
       </ScrollView>
-      
     </KeyboardAvoidingView>
   )
 }
@@ -390,10 +362,23 @@ const styles = StyleSheet.create({
     top: "40%",
     right: -50,
   },
+  backButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: "rgba(148, 163, 184, 0.1)",
+    borderWidth: 1,
+    borderColor: "rgba(148, 163, 184, 0.2)",
+    alignItems: "center",
+    justifyContent: "center",
+    position: "absolute",
+    left: 20,
+    top: (StatusBar.currentHeight || 44) + 8,
+    zIndex: 10,
+  },
   headerContent: {
     alignItems: "center",
-    marginTop: -20,
-    position: "relative",
+    zIndex: 1,
   },
   headerIcon: {
     width: 56,
@@ -478,37 +463,36 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: "rgba(148, 163, 184, 0.2)",
-    paddingHorizontal: 16,
-    paddingVertical: 4,
-  },
-  inputWrapperFocused: {
-    borderColor: "#6366f1",
-    backgroundColor: "rgba(99, 102, 241, 0.1)",
-    shadowColor: "#6366f1",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    elevation: 4,
+    minHeight: 56,
   },
   inputIconContainer: {
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
+    marginLeft: 12,
+  },
+  iconGradient: {
     width: 28,
     height: 28,
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    marginRight: 12,
   },
   input: {
     flex: 1,
     fontSize: 16,
     color: "#f8fafc",
-    paddingVertical: 12,
     fontWeight: "500",
+    paddingVertical: 16,
+    paddingRight: 16,
+    paddingLeft: 8,
   },
   multilineInput: {
     minHeight: 80,
     textAlignVertical: "top",
-    paddingTop: 12,
+    paddingTop: 16,
+    paddingBottom: 16,
   },
   categoryContainer: {
     marginBottom: 16,
@@ -528,6 +512,7 @@ const styles = StyleSheet.create({
     borderColor: "rgba(148, 163, 184, 0.2)",
     paddingHorizontal: 16,
     paddingVertical: 16,
+    minHeight: 56,
   },
   categoryIcon: {
     width: 28,
@@ -553,6 +538,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     borderWidth: 1,
     borderColor: "rgba(148, 163, 184, 0.1)",
+    minHeight: 56,
   },
   readOnlyIcon: {
     width: 28,
@@ -561,18 +547,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginRight: 12,
-  },
-  backButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: "rgba(148, 163, 184, 0.1)",
-    borderWidth: 1,
-    borderColor: "rgba(148, 163, 184, 0.2)",
-    alignItems: "center",
-    justifyContent: "center",
-    marginEnd:300,
-    marginTop:-10
   },
   readOnlyText: {
     fontSize: 16,

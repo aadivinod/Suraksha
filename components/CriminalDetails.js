@@ -1,37 +1,44 @@
-"use client"
-
 import { useEffect, useState } from "react"
 import { View, Text, StyleSheet, ActivityIndicator, StatusBar, TouchableOpacity, Image, ScrollView } from "react-native"
-import { useRoute } from "@react-navigation/native"
 import { LinearGradient } from "expo-linear-gradient"
 import { Ionicons } from "@expo/vector-icons"
 import axios from "axios"
-import CriminalListScreen from "../screens/CriminalListScreen"
+import { useRoute, useNavigation } from "@react-navigation/native"
 
-const CriminalDetailsScreen = ({ navigation }) => {
+// CHANGE: remove navigation prop, use hook instead
+const CriminalScreen = () => {
   const route = useRoute()
-  const { criminalId } = route.params
+  const navigation = useNavigation()                     // <-- get navigation from context
+  const criminalId = route?.params?.criminalId || null   // <-- defensive extraction
 
   const [criminal, setCriminal] = useState(null)
   const [firs, setFirs] = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    if (!criminalId) {
+      // no id passed — stop loading and show error UI
+      setLoading(false)
+      return
+    }
+
+    let mounted = true
     const fetchData = async () => {
       try {
-        const criminalRes = await axios.get(`http://192.168.1.105:5000/api/criminals/${criminalId}`)
+        const criminalRes = await axios.get(`http://192.168.1.100:5000/api/criminals/${criminalId}`)
+        const firRes = await axios.get(`http://192.168.1.100:5000/api/criminals/${criminalId}/firs`)
+        if (!mounted) return
         setCriminal(criminalRes.data)
-
-        const firRes = await axios.get(`http://192.168.1.105:5000/api/criminals/${criminalId}/firs`)
         setFirs(firRes.data)
       } catch (err) {
         console.error("Error fetching criminal details:", err)
       } finally {
-        setLoading(false)
+        if (mounted) setLoading(false)
       }
     }
 
     fetchData()
+    return () => { mounted = false }
   }, [criminalId])
 
   const GlassCard = ({ children, style }) => <View style={[styles.glassCard, style]}>{children}</View>
@@ -93,7 +100,7 @@ const CriminalDetailsScreen = ({ navigation }) => {
       </View>
     </View>
   )
-
+  
   const ErrorScreen = () => (
     <View style={styles.errorContainer}>
       <View style={styles.errorCard}>
@@ -102,7 +109,7 @@ const CriminalDetailsScreen = ({ navigation }) => {
         </LinearGradient>
         <Text style={styles.errorTitle}>No Details Found</Text>
         <Text style={styles.errorSubtitle}>Criminal information is not available</Text>
-        <TouchableOpacity style={styles.retryButton} onPress={() => navigation.goBack('CriminalListScreen')}>
+        <TouchableOpacity style={styles.retryButton} onPress={() => navigation.goBack()}>
           <Text style={styles.retryButtonText}>Go Back</Text>
         </TouchableOpacity>
       </View>
@@ -271,6 +278,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     borderWidth: 1,
     borderColor: "rgba(148, 163, 184, 0.2)",
+    position: "absolute",
+    top: StatusBar.currentHeight ? StatusBar.currentHeight + 10 : 54,
+    left: 30,
+    zIndex: 2,
   },
   headerTextContainer: {
     flex: 1,
@@ -682,4 +693,4 @@ const styles = StyleSheet.create({
   },
 })
 
-export default CriminalDetailsScreen
+export default CriminalScreen

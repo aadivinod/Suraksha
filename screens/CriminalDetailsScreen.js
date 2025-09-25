@@ -2,7 +2,7 @@ import React from "react";
 import { View, StyleSheet } from "react-native";
 import CriminalDetails from "../components/CriminalDetails";
 
-const CriminalScreen = ({ route }) => {
+const CriminalDetailsScreen = ({ route }) => {
   const { criminalId } = route.params; // criminalId passed via navigation
 
   return (
@@ -16,4 +16,4 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#f8fafc" },
 });
 
-export default CriminalScreen;
+export default CriminalDetailsScreen;
